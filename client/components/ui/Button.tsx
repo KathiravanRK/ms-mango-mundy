@@ -1,7 +1,7 @@
 import React from 'react';
 import Spinner from './Spinner';
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'success';
+type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'success' | 'premium';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -23,11 +23,12 @@ const Button: React.FC<ButtonProps> = ({
   const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ease-in-out transform hover:-translate-y-px active:translate-y-0';
 
   const variantClasses = {
-    primary: 'bg-gradient-to-br from-primary to-blue-400 text-white hover:from-primary-hover hover:to-primary focus:ring-primary',
+    primary: 'bg-gradient-to-br from-primary to-blue-400 text-white hover:from-primary-hover hover:to-primary focus:ring-primary shadow-glow-primary',
     secondary: 'bg-secondary-light text-secondary-dark hover:bg-gray-200 focus:ring-secondary',
-    danger: 'bg-danger text-white hover:bg-danger-dark focus:ring-danger',
-    success: 'bg-success text-white hover:bg-green-700 focus:ring-success',
+    danger: 'bg-danger text-white hover:bg-danger-dark focus:ring-danger shadow-glow-danger',
+    success: 'bg-success text-white hover:bg-green-700 focus:ring-success shadow-glow-success',
     ghost: 'bg-transparent text-secondary-dark hover:bg-secondary-light focus:ring-secondary',
+    premium: 'bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600 text-white hover:from-emerald-600 hover:via-green-600 hover:to-teal-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/40 border-b-4 border-emerald-700/50 hover:border-emerald-700 hover:-translate-y-0.5 active:border-b-0 active:translate-y-0.5 uppercase tracking-widest font-extrabold text-sm'
   };
 
   const sizeClasses = {
@@ -42,9 +43,12 @@ const Button: React.FC<ButtonProps> = ({
     lg: 'h-6 w-6',
   };
 
+  // Combine default classes with any custom className passed via props
+  const combinedClassName = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${props.className || ''}`.trim();
+
   return (
     <button
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]}`}
+      className={combinedClassName}
       disabled={isLoading || props.disabled}
       {...props}
     >

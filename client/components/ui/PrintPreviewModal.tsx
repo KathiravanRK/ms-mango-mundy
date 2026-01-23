@@ -23,17 +23,26 @@ import { jsPDF } from 'jspdf';
 const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({ isOpen, onClose, title, children, onPrint, size }) => {
   const handleDownload = async () => {
     try {
-      // Try to find A4 thermal container first, then A4 regular, then thermal
+      // Try to find A4 thermal container first, then A4 regular, then wide thermal, then thermal
       let element = document.querySelector('#print-preview-content .a4-thermal-container') as HTMLElement;
       let isA4 = true;
+      let isWideThermal = false;
 
       if (!element) {
         element = document.querySelector('#print-preview-content .a4-print-container') as HTMLElement;
       }
 
       if (!element) {
+        element = document.querySelector('#print-preview-content .wide-thermal-print-container') as HTMLElement;
+        if (element) {
+          isA4 = false;
+          isWideThermal = true;
+        }
+      }
+
+      if (!element) {
         element = document.querySelector('#print-preview-content .thermal-print-container') as HTMLElement;
-        isA4 = false;
+        if (element) isA4 = false;
       }
 
       if (!element) {
@@ -85,15 +94,19 @@ const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({ isOpen, onClose, 
 
         pdf.save(`${title.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
       } else {
-        // Thermal 80mm PDF generation with flexible height
+        // Thermal PDF generation (Standard 80mm or Wide 108mm)
+        // Default to standard 80mm
+        let docWidth = 80;
+        if (isWideThermal) docWidth = 108; // 4.25 inches
+
         const pdf = new jsPDF({
           orientation: 'portrait',
           unit: 'mm',
-          format: [80, 297] // Start with standard length, will be adjusted
+          format: [docWidth, 297] // Start with standard length
         });
 
         const imgProps = pdf.getImageProperties(imgData);
-        const pdfWidth = 80;
+        const pdfWidth = docWidth;
         const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
 
         // Set the actual height based on content
@@ -131,7 +144,7 @@ const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({ isOpen, onClose, 
             position: relative;
             z-index: 1;
           }
-          .thermal-print-container {
+          .thermal-print-container, .wide-thermal-print-container {
             max-height: none !important;
             height: auto !important;
             overflow: visible !important;
@@ -144,7 +157,7 @@ const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({ isOpen, onClose, 
             border-radius: 0 !important;
             padding: 2mm !important;
           }
-          .thermal-print-container * {
+          .thermal-print-container *, .wide-thermal-print-container * {
             position: relative !important;
             z-index: 1 !important;
           }

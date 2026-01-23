@@ -614,7 +614,7 @@ const SupplierInvoicesManager: React.FC = () => {
         return map;
     }, [allTransactions, uninvoicedEntries]);
 
-    const handlePrintInvoice = useCallback((invoiceToPrint: SupplierInvoice) => {
+    const handlePrintInvoice = useCallback((invoiceToPrint: SupplierInvoice, isWide = false) => {
         if (selectedSupplier) {
             const entriesForInvoice = allEntries.filter(e => invoiceToPrint.entryIds.includes(e.id));
             openPrintPreview(
@@ -625,7 +625,9 @@ const SupplierInvoicesManager: React.FC = () => {
                     entries={entriesForInvoice}
                     transactions={allTransactions}
                     products={products}
-                />
+                    isWide={isWide}
+                />,
+                { mode: isWide ? 'wide-thermal' : 'thermal' }
             );
         }
     }, [selectedSupplier, allEntries, allTransactions, products, openPrintPreview]);
@@ -694,6 +696,7 @@ const SupplierInvoicesManager: React.FC = () => {
             accessor: (inv) => (
                 <div className="flex items-center justify-center gap-2">
                     <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); handlePrintInvoice(inv); }}>Print</Button>
+                    <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); handlePrintInvoice(inv, true); }}>4" Print</Button>
                     <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); handleOpenDetailModal(inv); }}>View</Button>
                     {canDelete(Feature.SupplierInvoices) && <Button size="sm" variant="danger" onClick={(e) => { e.stopPropagation(); handleDeleteInvoice(inv.id); }}>Delete</Button>}
                 </div>
@@ -941,7 +944,7 @@ const SupplierInvoicesManager: React.FC = () => {
                                 <Button onClick={resetForm} variant="secondary">
                                     Cancel
                                 </Button>
-                                <Button onClick={handleFinalizeDraft} variant="primary" className="bg-green-600 hover:bg-green-700">
+                                <Button onClick={handleFinalizeDraft} variant="premium" icon={ICONS.invoices}>
                                     Finalize Invoice
                                 </Button>
                             </div>
@@ -1040,7 +1043,16 @@ const SupplierInvoicesManager: React.FC = () => {
                                         <div className="flex justify-between items-center font-bold text-lg border-t pt-2 mt-2"><span className="text-danger">Balance Due</span><span>{formatCurrency(balanceDue)}</span></div>
                                     </div>
                                     <div className="flex flex-col gap-2">
-                                        <button onClick={handleSaveInvoice} disabled={loading.data} className="w-full bg-success text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 disabled:bg-gray-400">{loading.data ? 'Saving...' : (editingInvoice ? 'Update Invoice' : 'Save Invoice')}</button>
+                                        <Button
+                                            onClick={handleSaveInvoice}
+                                            disabled={loading.data}
+                                            isLoading={loading.data}
+                                            variant="premium"
+                                            icon={ICONS.save}
+                                            className="w-full"
+                                        >
+                                            {editingInvoice ? 'Update Invoice' : 'Save Invoice'}
+                                        </Button>
                                     </div>
                                 </div>
                             </div>

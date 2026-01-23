@@ -6,14 +6,15 @@
  */
 import React from 'react';
 import { Invoice, Buyer } from '../../types';
-import { ThermalPrintStyles, ThermalHeader, ThermalFooter } from '../thermal';
+import { ThermalPrintStyles, ThermalHeader, ThermalFooter, WideThermalPrintStyles, WideThermalHeader, WideThermalFooter } from '../thermal';
 
 interface InvoicePrintViewProps {
   invoice: Invoice;
   buyer: Buyer;
+  isWide?: boolean;
 }
 
-const InvoicePrintView: React.FC<InvoicePrintViewProps> = ({ invoice, buyer }) => {
+const InvoicePrintView: React.FC<InvoicePrintViewProps> = ({ invoice, buyer, isWide = false }) => {
   const formatCurrency = (amount: number) => {
     const formatted = new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -42,11 +43,17 @@ const InvoicePrintView: React.FC<InvoicePrintViewProps> = ({ invoice, buyer }) =
     return <div className="thermal-print-container">Loading...</div>;
   }
 
+  const Styles = isWide ? WideThermalPrintStyles : ThermalPrintStyles;
+  const Header = isWide ? WideThermalHeader : ThermalHeader;
+  const Footer = isWide ? WideThermalFooter : ThermalFooter;
+  const containerClass = isWide ? "wide-thermal-print-container" : "thermal-print-container";
+  const containerId = isWide ? "wide-thermal-print-area" : "thermal-print-area";
+
   return (
     <>
-      <ThermalPrintStyles />
-      <div id="thermal-print-area" className="thermal-print-container">
-        <ThermalHeader />
+      <Styles />
+      <div id={containerId} className={containerClass}>
+        <Header />
 
         {/* <div className="dashed-line"></div> */}
 
@@ -189,7 +196,7 @@ const InvoicePrintView: React.FC<InvoicePrintViewProps> = ({ invoice, buyer }) =
 
         <div className="dashed-line mt-2"></div>
 
-        <ThermalFooter showAddress={true} />
+        <Footer showAddress={true} />
       </div>
     </>
   );

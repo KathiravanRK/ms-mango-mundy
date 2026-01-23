@@ -6,7 +6,7 @@
  */
 import React from 'react';
 import { SupplierInvoice, Supplier, Entry, Product, TransactionType, ExpenseCategory, CashFlowTransaction } from '../../types';
-import { ThermalPrintStyles, ThermalHeader, ThermalFooter } from '../thermal';
+import { ThermalPrintStyles, ThermalHeader, ThermalFooter, WideThermalPrintStyles, WideThermalHeader, WideThermalFooter } from '../thermal';
 
 interface SupplierInvoicePrintViewProps {
   invoice: SupplierInvoice;
@@ -14,9 +14,10 @@ interface SupplierInvoicePrintViewProps {
   entries: Entry[];
   products: Product[];
   transactions: CashFlowTransaction[];
+  isWide?: boolean;
 }
 
-const SupplierInvoicePrintView: React.FC<SupplierInvoicePrintViewProps> = ({ invoice, supplier, entries, products, transactions }) => {
+const SupplierInvoicePrintView: React.FC<SupplierInvoicePrintViewProps> = ({ invoice, supplier, entries, products, transactions, isWide = false }) => {
   const formatCurrency = (amount: number) => {
     const formatted = new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -144,7 +145,7 @@ const SupplierInvoicePrintView: React.FC<SupplierInvoicePrintViewProps> = ({ inv
 
         {/* Enhanced Summary Section */}
         <section className="summary-section">
-        
+
           <div className="dashed-line"></div>
 
           <div className="amount-details">
@@ -174,7 +175,7 @@ const SupplierInvoicePrintView: React.FC<SupplierInvoicePrintViewProps> = ({ inv
               </div>
             )}
 
-           
+
 
             <div className="amount-row amount-net">
               <span className="amount-label font-bold">Nett Payable:</span>
@@ -214,7 +215,7 @@ const SupplierInvoicePrintView: React.FC<SupplierInvoicePrintViewProps> = ({ inv
               </div>
             )}
 
-           
+
 
             <div className="amount-row amount-final">
               <span className="amount-label font-bold">BALANCE DUE:</span>

@@ -330,11 +330,12 @@ const InvoicesManager: React.FC = () => {
         }
     };
 
-    const handlePrintInvoice = useCallback((invoiceToPrint: Invoice) => {
+    const handlePrintInvoice = useCallback((invoiceToPrint: Invoice, isWide = false) => {
         if (selectedBuyer) {
             openPrintPreview(
                 `Print Invoice ${invoiceToPrint.invoiceNumber}`,
-                <InvoicePrintView invoice={invoiceToPrint} buyer={selectedBuyer} />
+                <InvoicePrintView invoice={invoiceToPrint} buyer={selectedBuyer} isWide={isWide} />,
+                { mode: isWide ? 'wide-thermal' : 'thermal' }
             );
         }
     }, [selectedBuyer, openPrintPreview]);
@@ -445,6 +446,7 @@ const InvoicesManager: React.FC = () => {
             accessor: (inv) => (
                 <div className="flex items-center justify-end gap-2">
                     <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); handlePrintInvoice(inv); }}>Print</Button>
+                    <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); handlePrintInvoice(inv, true); }}>4" Print</Button>
                     {canUpdate(Feature.BuyerInvoices) && <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); handleEditInvoice(inv); }}>Edit</Button>}
                     {canDelete(Feature.BuyerInvoices) && <Button size="sm" variant="danger" onClick={(e) => { e.stopPropagation(); handleDeleteInvoice(inv.id); }}>Delete</Button>}
                 </div>

@@ -198,14 +198,14 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
                         </div>
                     </div>
 
-                    <div className="pt-4 flex gap-3">
-                        <Button variant="secondary" className="flex-1" onClick={resetInvoiceForm}>Cancel</Button>
+                    <div className="flex justify-end gap-3 pt-4">
+                        <Button variant="secondary" onClick={resetInvoiceForm}>Cancel</Button>
                         <Button
-                            variant="success"
-                            className="flex-1 shadow-glow-success"
+                            variant="premium"
                             onClick={handleSaveInvoice}
                             disabled={loading}
                             isLoading={loading}
+                            icon={ICONS.save}
                         >
                             {editingInvoice ? 'Update Invoice' : 'Save Invoice'}
                         </Button>

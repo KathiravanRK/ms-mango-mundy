@@ -29,6 +29,31 @@ import UnauthorizedPage from './pages/UnauthorizedPage';
 import SupplierDraftInvoicePrintPage from './pages/SupplierDraftInvoicePrintPage';
 
 const App: React.FC = () => {
+  // Global fix for mobile keyboard hiding inputs
+  React.useEffect(() => {
+    const handleFocus = (e: Event) => {
+      const target = e.target as HTMLElement;
+      const tagName = target.tagName;
+
+      // check if it is an input field or textarea
+      if (tagName === 'INPUT' || tagName === 'TEXTAREA') {
+        // specific check for text-like inputs to avoid scrolling for checkboxes/radios if undesired, 
+        // but generally 'center' block is good for all inputs on mobile.
+        // We add a delay to allow the keyboard to slide up and resize the viewport.
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      }
+    };
+
+    // Use capture phase (true) to detect focus events as they bubble up/capture
+    window.addEventListener('focus', handleFocus, true);
+
+    return () => {
+      window.removeEventListener('focus', handleFocus, true);
+    };
+  }, []);
+
   return (
     <AuthProvider>
       <Routes>

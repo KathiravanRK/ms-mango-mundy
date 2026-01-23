@@ -4,3 +4,6 @@
 export { default as ThermalPrintStyles } from './ThermalPrintStyles';
 export { default as ThermalHeader } from './ThermalHeader';
 export { default as ThermalFooter } from './ThermalFooter';
+export { default as WideThermalPrintStyles } from './WideThermalPrintStyles';
+export { default as WideThermalHeader } from './WideThermalHeader';
+export { default as WideThermalFooter } from './WideThermalFooter';
