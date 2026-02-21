@@ -45,28 +45,29 @@ const SupplierForm: React.FC<SupplierFormProps> = ({ isOpen, onClose, onSuccess,
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) {
-        setError("You must be logged in to perform this action.");
-        return;
+      setError("You must be logged in to perform this action.");
+      return;
     };
     if (!formState.supplierName || !formState.contactNumber) {
-        setError('Supplier Name and Contact Number are required.');
-        return;
+      setError('Supplier Name and Contact Number are required.');
+      return;
     }
-    
+
     setLoading(true);
     setError(null);
 
     try {
-        if (supplier) {
-            await api.updateSupplier({ ...formState, id: supplier.id }, user);
-        } else {
-            await api.addSupplier(formState, user);
-        }
-        onSuccess();
-    } catch (err) {
-        setError("Failed to save supplier. Please try again.");
+      if (supplier) {
+        await api.updateSupplier({ ...formState, id: supplier.id }, user);
+      } else {
+        await api.addSupplier(formState, user);
+      }
+      onSuccess();
+    } catch (err: any) {
+      setError(err.message || "Failed to save supplier. Please try again.");
+      console.error(err);
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
   };
 

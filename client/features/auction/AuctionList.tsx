@@ -14,6 +14,7 @@ import Spinner from '../../components/ui/Spinner';
 import Card from '../../components/ui/Card';
 import DateRangePicker from '../../components/ui/DateRangePicker';
 import StatCard from '../../components/ui/StatCard';
+import BuyerForm from '../buyers/BuyerForm';
 
 type AuctionableItem = EntryItem & {
     _id?: string;
@@ -74,6 +75,7 @@ const AuctionList = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalLoading, setModalLoading] = useState(false);
     const [validationErrors, setValidationErrors] = useState<Map<string, Set<string>>>(new Map());
+    const [isBuyerFormOpen, setIsBuyerFormOpen] = useState(false);
 
     const todayStr = new Date().toISOString().split('T')[0];
     const [filters, setFilters] = useState({
@@ -485,11 +487,13 @@ const AuctionList = () => {
                                                     <td className="p-2 align-top">
                                                         <div className={itemErrors?.has('buyerId') ? 'border-2 border-red-500 rounded-md' : ''}>
                                                             <SearchableSelect
-                                                                options={buyers.map(b => ({ value: b.id, label: b.buyerName, subLabel: b.tokenNumber }))}
+                                                                options={buyers.map(b => ({ value: b.id, label: b.buyerName, subLabel: b.tokenNumber, searchableString: `${b.buyerName} ${b.contactNumber}` }))}
                                                                 value={item.buyerId || null}
                                                                 onChange={val => handleItemUpdate(itemId, 'buyerId', val)}
                                                                 placeholder="Select Buyer"
                                                                 disabled={auctioningEntry.status === EntryStatus.Invoiced || item._isSaving || !canManage || modalLoading}
+                                                                onAddNew={() => setIsBuyerFormOpen(true)}
+                                                                addNewLabel="Add Buyer"
                                                             />
                                                         </div>
                                                     </td>
@@ -530,7 +534,7 @@ const AuctionList = () => {
                                                 <div><label className="text-xs text-muted">Rate</label><input type="number" step="any" value={item.ratePerQuantity || ''} onChange={e => handleItemUpdate(itemId, 'ratePerQuantity', Number(e.target.value))} className={`w-full p-2 border rounded-md text-sm bg-white ${itemErrors?.has('ratePerQuantity') ? 'border-red-500' : 'border-gray-300'}`} disabled={auctioningEntry.status === EntryStatus.Invoiced || item._isSaving || !canManage || modalLoading} /></div>
                                                 <div className="col-span-2"><label className="text-xs text-muted">Buyer</label>
                                                     <div className={itemErrors?.has('buyerId') ? 'border-2 border-red-500 rounded-md' : ''}>
-                                                        <SearchableSelect options={buyers.map(b => ({ value: b.id, label: b.buyerName }))} value={item.buyerId || null} onChange={val => handleItemUpdate(itemId, 'buyerId', val)} placeholder="Select Buyer" disabled={auctioningEntry.status === EntryStatus.Invoiced || item._isSaving || !canManage || modalLoading} />
+                                                        <SearchableSelect options={buyers.map(b => ({ value: b.id, label: b.buyerName, subLabel: b.displayName ? b.buyerName : undefined, searchableString: `${b.buyerName} ${b.contactNumber}` }))} value={item.buyerId || null} onChange={val => handleItemUpdate(itemId, 'buyerId', val)} placeholder="Select Buyer" disabled={auctioningEntry.status === EntryStatus.Invoiced || item._isSaving || !canManage || modalLoading} onAddNew={() => setIsBuyerFormOpen(true)} addNewLabel="Add Buyer" />
                                                     </div>
                                                 </div>
                                                 <div className="col-span-2 font-bold text-right text-lg">{formatCurrency(item.subTotal)}</div>
@@ -556,6 +560,22 @@ const AuctionList = () => {
                         </div >
                     </div >
                 </Modal >
+            )}
+            {isBuyerFormOpen && (
+                <BuyerForm
+                    isOpen={isBuyerFormOpen}
+                    onClose={() => setIsBuyerFormOpen(false)}
+                    onSuccess={async () => {
+                        setIsBuyerFormOpen(false);
+                        try {
+                            const newBuyers = await fetchBuyers();
+                            setBuyers(newBuyers);
+                        } catch (error) {
+                            console.error("Failed to fetch buyers after adding a new one:", error);
+                        }
+                    }}
+                    buyer={null}
+                />
             )}
         </div >
     );

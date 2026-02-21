@@ -14,7 +14,7 @@ const SupplierSchema: Schema = new Schema({
     id: { type: String, required: true, unique: true },
     supplierName: { type: String, required: true },
     displayName: { type: String },
-    contactNumber: { type: String, required: true },
+    contactNumber: { type: String, required: true, unique: true },
     place: { type: String },
     outstanding: { type: Number, default: 0 },
     bankAccountDetails: { type: String },

@@ -67,6 +67,9 @@ export const createBuyer = async (req: Request, res: Response) => {
 
         res.status(201).json(newBuyer);
     } catch (error: any) {
+        if (error.code === 11000 && error.keyPattern && error.keyPattern.contactNumber) {
+            return res.status(400).json({ message: 'A buyer with this contact number already exists.' });
+        }
         res.status(500).json({ message: error.message });
     }
 };
@@ -89,6 +92,9 @@ export const updateBuyer = async (req: Request, res: Response) => {
             res.status(404).json({ message: 'Buyer not found' });
         }
     } catch (error: any) {
+        if (error.code === 11000 && error.keyPattern && error.keyPattern.contactNumber) {
+            return res.status(400).json({ message: 'A buyer with this contact number already exists.' });
+        }
         res.status(500).json({ message: error.message });
     }
 };

@@ -73,6 +73,9 @@ export const createSupplier = async (req: Request, res: Response) => {
 
         res.status(201).json(newSupplier);
     } catch (error: any) {
+        if (error.code === 11000 && error.keyPattern && error.keyPattern.contactNumber) {
+            return res.status(400).json({ message: 'A supplier with this contact number already exists.' });
+        }
         res.status(500).json({ message: error.message });
     }
 };
@@ -93,6 +96,9 @@ export const updateSupplier = async (req: Request, res: Response) => {
             res.status(404).json({ message: 'Supplier not found' });
         }
     } catch (error: any) {
+        if (error.code === 11000 && error.keyPattern && error.keyPattern.contactNumber) {
+            return res.status(400).json({ message: 'A supplier with this contact number already exists.' });
+        }
         res.status(500).json({ message: error.message });
     }
 };

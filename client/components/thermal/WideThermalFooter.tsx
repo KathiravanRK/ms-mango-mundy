@@ -10,15 +10,14 @@ interface WideThermalFooterProps {
  */
 const WideThermalFooter: React.FC<WideThermalFooterProps> = ({ showAddress = true, message }) => {
     return (
-        <footer className="wide-thermal-footer mt-4 border-t-2 border-black pt-2 text-center">
-            {message && <p className="font-bold text-lg mb-2">{message}</p>}
+        <footer className="wide-thermal-footer" style={{ textAlign: 'center', marginTop: '10px', fontSize: '1rem', fontWeight: '700' }}>
+            {message && <p className="mb-2">{message}</p>}
             {showAddress && (
-                <div className="text-sm font-bold">
-                    <p>Salem Main Road, Kaveripattinam - 635112</p>
-                    <p>Krishnagiri Dist, Tamil Nadu</p>
+                <div style={{ lineHeight: '1.3' }}>
+                    <p style={{ margin: 0 }}>Salem Main Road,</p>
+                    <p style={{ margin: 0 }}>Kaveripattinam - 635112, Tamil Nadu, India</p>
                 </div>
             )}
-            <p className="text-xs mt-2 italic">Thank you for your business!</p>
         </footer>
     );
 };

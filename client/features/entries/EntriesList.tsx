@@ -455,7 +455,7 @@ const EntriesList: React.FC = () => {
           <div>
             <label htmlFor="supplierId" className="block text-sm font-medium text-muted mb-1">Supplier</label>
             <SearchableSelect
-              options={suppliers.map(s => ({ value: s.id, label: s.supplierName, subLabel: s.place }))}
+              options={suppliers.map(s => ({ value: s.id, label: s.supplierName, subLabel: s.place, searchableString: `${s.supplierName} ${s.contactNumber}` }))}
               value={newEntrySupplier || null}
               onChange={(val) => setNewEntrySupplier(val || '')}
               placeholder="Select a supplier"

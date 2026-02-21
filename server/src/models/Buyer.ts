@@ -19,7 +19,7 @@ const BuyerSchema: Schema = new Schema({
     alias: { type: String },
     tokenNumber: { type: String },
     description: { type: String },
-    contactNumber: { type: String, required: true },
+    contactNumber: { type: String, required: true, unique: true },
     place: { type: String },
     outstanding: { type: Number, default: 0 },
 }, { timestamps: true, id: false });
